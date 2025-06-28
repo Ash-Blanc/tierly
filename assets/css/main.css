@@ -1,0 +1,60 @@
+/* assets/css/main.css */
+
+@import "tailwindcss";
+
+/* --- Import DaisyUI --- */
+/* This will now automatically use our "tierlylight" theme */
+@plugin "daisyui" {
+    themes: all;
+}
+
+/* --- Hero Gradient Overlay --- */
+/* This still works perfectly in the light theme */
+.hero-gradient-overlay {
+    background-image: radial-gradient(ellipse 100% 80% at 50% -20%,
+            hsl(var(--p) / 0.1),
+            hsl(var(--b1) / 0));
+}
+
+/* assets/css/main.css */
+
+/* ... (keep all your existing theme and gradient styles above this) ... */
+
+/* --- NEW: Modern UI Animations & Effects --- */
+
+/* For elements fading and sliding up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* For the glow effect on Bento grid cards */
+.card-glow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(800px circle at var(--x) var(--y),
+            hsl(var(--p) / 0.15),
+            transparent 40%);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.card-glow:hover::before {
+    opacity: 1;
+}
